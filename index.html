@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore Pro</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-premium">
+    <div class="container nav-content">
+      <a href="/" class="logo">
+        <i class="fas fa-bolt"></i>
+        <span data-i18n="store_name">تك ستور</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link active" data-i18n="home">الرئيسية</a>
+        <a href="/products.html" class="nav-link" data-i18n="products">المنتجات</a>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle">
+          <i class="fas fa-globe"></i>
+          <span id="langLabel">EN</span>
+        </button>
+        <a href="/checkout.html" class="cart-btn">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero hero-premium">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container hero-content hero-grid">
+      <div class="hero-text hero-copy">
+        <div class="hero-kicker">
+          <i class="fas fa-sparkles"></i>
+          <span id="heroKickerText">واجهة متجر واضحة، عروض بارزة، وتسوق أسهل</span>
+        </div>
+        <h1 class="hero-title">
+          <span id="heroTitleMain" data-i18n="hero_title">اكتشف أحدث الأجهزة الإلكترونية</span><br>
+          <span id="heroTitleAccent" class="hero-highlight" data-i18n="hero_sub">هواتف وإكسسوارات بأسعار لا تُقاوم</span>
+        </h1>
+        <p class="hero-subtitle hero-lead" id="heroSubtitle">
+          متجر مرتب بعناية ليوصل الزائر إلى المنتج المناسب بسرعة، مع مساحات واضحة للعروض والمنتجات المميزة.
+        </p>
+        <div class="hero-actions">
+          <a href="/products.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="heroPrimaryBtnText" data-i18n="start_shopping">ابدأ التسوق</span>
+          </a>
+          <a href="#featuredProducts" class="btn btn-outline btn-lg">
+            <i class="fas fa-star"></i>
+            <span id="heroSecondaryBtnText">شاهد المميزة</span>
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><i class="fas fa-truck-fast"></i><span>توصيل منظم</span></div>
+          <div class="trust-item"><i class="fas fa-shield-halved"></i><span>شراء أوضح</span></div>
+          <div class="trust-item"><i class="fas fa-headset"></i><span>دعم أسرع</span></div>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-visual hero-card-stack">
+          <div class="hero-phone hero-phone-large">
+            <i class="fas fa-mobile-screen-button"></i>
+          </div>
+          <div class="hero-mini-card hero-mini-card-top">
+            <span>عرض اليوم</span>
+            <strong>أفضل الصفقات</strong>
+            <small>ممر واضح للشراء السريع</small>
+          </div>
+          <div class="hero-mini-card hero-mini-card-bottom">
+            <span>تصفح مرن</span>
+            <strong>واجهة أوضح</strong>
+            <small>كل شيء منظم من الأعلى للأسفل</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="hero-stats hero-stats-premium">
+        <div class="stat-card">
+          <span class="stat-number" id="productCount">0</span>
+          <span class="stat-label" data-i18n="product_c">منتج</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="categoryCount">0</span>
+          <span class="stat-label">فئة</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">4.9★</span>
+          <span class="stat-label" data-i18n="rating">تقييم</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section strip-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <i class="fas fa-bolt"></i>
+            <span id="stripSectionTitle">ممرات سريعة للزائر</span>
+          </h2>
+          <p class="section-subtitle" id="stripSectionSubtitle">عناصر مختصرة تقود مباشرة إلى أهم ما يبحث عنه العميل.</p>
+        </div>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <i class="fas fa-badge-check"></i>
+          <div>
+            <strong>منتجات مختارة</strong>
+            <span>واجهة تعرض الأفضل أولاً</span>
+          </div>
+        </div>
+        <div class="value-card">
+          <i class="fas fa-tags"></i>
+          <div>
+            <strong>عروض واضحة</strong>
+            <span>مساحات جاهزة للخصومات والباقات</span>
+          </div>
+        </div>
+        <div class="value-card">
+          <i class="fas fa-layer-group"></i>
+          <div>
+            <strong>تنظيم أبسط</strong>
+            <span>يصل الزائر للمطلوب بسرعة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section promo-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <i class="fas fa-fire"></i>
+            <span id="promoSectionTitle">منطقة العروض</span>
+          </h2>
+          <p class="section-subtitle" id="promoSectionSubtitle">أماكن جاهزة لعرض التخفيضات والمنتجات الأكثر جذبًا.</p>
+        </div>
+        <a href="/products.html" class="section-link">استعرض الكل <i class="fas fa-arrow-left"></i></a>
+      </div>
+
+      <div class="promo-grid" id="homePromotions">
+        <article class="promo-card promo-card-large promo-card-dark">
+          <div class="promo-tag">أفضل عرض</div>
+          <h3>اصنع واجهة تبيع قبل أن يضغط الزائر</h3>
+          <p>ستظهر هنا العروض التي تضيفها من لوحة التحكم بشكل مباشر ومرتب.</p>
+          <a href="/products.html" class="btn btn-primary">
+            <i class="fas fa-bag-shopping"></i>
+            ابدأ من هنا
+          </a>
+        </article>
+
+        <article class="promo-card promo-card-light">
+          <div class="promo-icon"><i class="fas fa-mobile-screen"></i></div>
+          <h3>أحدث الأجهزة</h3>
+          <p>بوكس صغير مثالي لوضع أحدث وصولات أو أجدد الموديلات.</p>
+        </article>
+
+        <article class="promo-card promo-card-light">
+          <div class="promo-icon"><i class="fas fa-percent"></i></div>
+          <h3>خصومات موسمية</h3>
+          <p>مربع مخصص للعروض السريعة والخصومات المحدودة.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section categories-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <i class="fas fa-layer-group"></i>
+            <span id="categoriesSectionTitle">تصفح حسب الفئة</span>
+          </h2>
+          <p class="section-subtitle" id="categoriesSectionSubtitle">بطاقات خفيفة وسريعة لتسهيل الوصول إلى الأقسام.</p>
+        </div>
+      </div>
+      <div id="homeCategories" class="mini-cards-grid">
+        <div class="mini-card mini-card-soft">
+          <i class="fas fa-spinner fa-spin"></i>
+          <div>
+            <strong>جارٍ التحميل</strong>
+            <span>...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section featured-section featured-section-premium">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <i class="fas fa-star"></i>
+            <span id="featuredSectionTitle" data-i18n="featured">منتجات مميزة</span>
+          </h2>
+          <p class="section-subtitle" id="featuredSectionSubtitle">منتجات مختارة بعناية لتكون أول ما يراه الزائر.</p>
+        </div>
+      </div>
+      <div class="products-grid products-grid-home" id="featuredProducts">
+        <div class="loading-spinner"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer footer-premium">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <i class="fas fa-bolt"></i>
+        <span data-i18n="store_name">تك ستور</span>
+      </div>
+      <p>&copy; 2026 TechStore Pro. <span data-i18n="footer">جميع الحقوق محفوظة</span></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

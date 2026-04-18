@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TechStore Pro - لوحة التحكم</title>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+</head>
+<body class="admin-body">
+<!-- ========== LOGIN ========== -->
+<div class="admin-login-screen" id="loginScreen">
+<div class="login-card">
+<div class="login-header">
+<div class="login-icon"><i class="fas fa-bolt"></i></div>
+<h2>لوحة التحكم</h2>
+<p>TechStore Pro Admin</p>
+</div>
+<form id="loginForm">
+<div class="form-group">
+<label><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+<input id="loginEmail" placeholder="admin@example.com" required="" type="email"/>
+</div>
+<div class="form-group">
+<label><i class="fas fa-lock"></i> كلمة المرور</label>
+<input id="loginPassword" placeholder="••••••••" required="" type="password"/>
+</div>
+<button class="btn btn-primary btn-lg btn-block" id="loginBtn" type="submit">
+<i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+        </button>
+<p class="login-error" id="loginError"></p>
+</form>
+<a class="login-back-link" href="/">
+<i class="fas fa-arrow-right"></i> العودة للمتجر
+      </a>
+</div>
+</div>
+<!-- ========== DASHBOARD ========== -->
+<div class="admin-dashboard" id="adminDashboard" style="display:none;">
+<!-- Sidebar -->
+<aside class="admin-sidebar" id="adminSidebar">
+<div class="sidebar-header">
+<i class="fas fa-bolt"></i>
+<span>TechStore</span>
+<button aria-label="إغلاق القائمة" class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+</div>
+<nav class="sidebar-nav">
+<button class="sidebar-link active" data-tab="dashboard">
+<i class="fas fa-chart-pie"></i><span>لوحة المعلومات</span>
+</button>
+<button class="sidebar-link" data-tab="products">
+<i class="fas fa-box"></i><span>المنتجات</span>
+</button>
+<button class="sidebar-link" data-tab="promotions">
+<i class="fas fa-fire"></i><span>العروضات</span>
+</button>
+<button class="sidebar-link" data-tab="categories">
+<i class="fas fa-tags"></i><span>الفئات</span>
+</button>
+<button class="sidebar-link" data-tab="orders">
+<i class="fas fa-shopping-cart"></i><span>الطلبات</span>
+</button>
+<button class="sidebar-link" data-tab="delivery">
+<i class="fas fa-truck"></i><span>مناطق التوصيل</span>
+</button>
+
+<button class="sidebar-link" data-tab="settings">
+<i class="fas fa-cog"></i><span>الإعدادات</span>
+</button>
+</nav>
+<div class="sidebar-footer">
+<a class="btn btn-outline btn-sm btn-block sidebar-home-link" href="/" target="_blank">
+<i class="fas fa-house"></i> <span class="btn-text">الصفحة الرئيسية</span>
+</a>
+<button class="btn btn-danger btn-sm btn-block" id="logoutBtn">
+<i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+        </button>
+</div>
+</aside>
+<div aria-hidden="true" class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<!-- Main -->
+<main class="admin-main">
+<header class="admin-topbar">
+<button aria-label="فتح القائمة" class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i><span class="menu-toggle-text">القائمة</span></button>
+<h1 id="pageTitle">لوحة المعلومات</h1>
+<div class="topbar-actions">
+<a class="btn btn-outline btn-sm home-link" href="/" target="_blank">
+<i class="fas fa-house"></i> <span class="btn-text">المتجر</span>
+</a>
+</div>
+</header>
+<!-- TAB: Dashboard -->
+<div class="admin-tab active" id="tab-dashboard">
+<div class="stats-grid">
+<div class="stat-card-admin stat-blue">
+<div class="stat-icon"><i class="fas fa-box"></i></div>
+<div class="stat-info">
+<span class="stat-value" id="statProducts">0</span>
+<span class="stat-title">المنتجات</span>
+</div>
+</div>
+<div class="stat-card-admin stat-green">
+<div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+<div class="stat-info">
+<span class="stat-value" id="statOrders">0</span>
+<span class="stat-title">الطلبات</span>
+</div>
+</div>
+<div class="stat-card-admin stat-purple">
+<div class="stat-icon"><i class="fas fa-tags"></i></div>
+<div class="stat-info">
+<span class="stat-value" id="statCategories">0</span>
+<span class="stat-title">الفئات</span>
+</div>
+</div>
+<div class="stat-card-admin stat-orange">
+<div class="stat-icon"><i class="fas fa-fire"></i></div>
+<div class="stat-info">
+<span class="stat-value" id="statPromotions">0</span>
+<span class="stat-title">العروضات</span>
+</div>
+</div>
+<div class="stat-card-admin stat-gold">
+<div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+<div class="stat-info">
+<span class="stat-value" id="statRevenue">$0</span>
+<span class="stat-title">الإيرادات</span>
+</div>
+</div>
+</div>
+<div class="card mt-2">
+<div class="card-header"><h3><i class="fas fa-clock"></i> آخر الطلبات</h3></div>
+<div class="card-body">
+<div class="table-responsive">
+<table class="admin-table">
+<thead><tr><th>#</th><th>العميل</th><th>المدينة</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+<tbody id="recentOrdersBody">
+<tr><td class="text-center" colspan="6">لا توجد طلبات</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB: Products -->
+<div class="admin-tab" id="tab-products">
+<div class="tab-header">
+<h2><i class="fas fa-box"></i> إدارة المنتجات</h2>
+<button class="btn btn-primary" id="addProductBtn"><i class="fas fa-plus"></i> إضافة منتج</button>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="table-responsive">
+<table class="admin-table">
+<thead>
+<tr>
+<th>الصورة</th><th>الاسم (عربي)</th><th>الاسم (إنكليزي)</th>
+<th>الفئة</th><th>السعر</th><th>المخزون</th><th>مميز</th><th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="productsTableBody">
+<tr><td class="text-center" colspan="8">لا توجد منتجات</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB: Promotions -->
+<div class="admin-tab" id="tab-promotions">
+<div class="tab-header">
+<h2><i class="fas fa-fire"></i> إدارة العروضات</h2>
+<button class="btn btn-primary" id="addPromotionBtn"><i class="fas fa-plus"></i> إضافة عرض</button>
+</div>
+<div class="promo-note card">
+<div class="card-body">
+<div class="promo-note-inner">
+<i class="fas fa-lightbulb"></i>
+<div>
+<strong>هنا تضيف العروضات التي تظهر في واجهة المتجر</strong>
+<p>كل عرض يمكن أن يحمل صورة، عنوانًا، وصفًا مختصرًا، وزر انتقال مثل "تسوق الآن".</p>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="table-responsive">
+<table class="admin-table">
+<thead>
+<tr>
+<th>الصورة</th>
+<th>العنوان</th>
+<th>الوسم</th>
+<th>الحالة</th>
+<th>الترتيب</th>
+<th>الرابط</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="promotionsTableBody">
+<tr><td class="text-center" colspan="7">لا توجد عروضات</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB: Categories -->
+<div class="admin-tab" id="tab-categories">
+<div class="tab-header">
+<h2><i class="fas fa-tags"></i> إدارة الفئات</h2>
+<button class="btn btn-primary" id="addCategoryBtn"><i class="fas fa-plus"></i> إضافة فئة</button>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="table-responsive">
+<table class="admin-table">
+<thead><tr><th>الاسم (عربي)</th><th>الاسم (إنكليزي)</th><th>الأيقونة</th><th>عدد المنتجات</th><th>الإجراءات</th></tr></thead>
+<tbody id="categoriesTableBody">
+<tr><td class="text-center" colspan="5">لا توجد فئات</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB: Orders -->
+<div class="admin-tab" id="tab-orders">
+<div class="tab-header">
+<h2><i class="fas fa-shopping-cart"></i> إدارة الطلبات</h2>
+<div class="order-filters">
+<select class="filter-select" id="orderStatusFilter">
+<option value="all">كل الحالات</option>
+<option value="pending">قيد الانتظار</option>
+<option value="processing">جارٍ التجهيز</option>
+<option value="delivered">تم التوصيل</option>
+<option value="cancelled">ملغي</option>
+</select>
+</div>
+</div>
+<div class="card">
+<div class="card-body">
+<div class="table-responsive">
+<table class="admin-table">
+<thead>
+<tr>
+<th>#</th><th>العميل</th><th>الهاتف</th><th>المدينة</th>
+<th>المنتجات</th><th>المبلغ</th><th>التوصيل</th><th>الإجمالي</th>
+<th>الحالة</th><th>التاريخ</th><th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="ordersTableBody">
+<tr><td class="text-center" colspan="11">لا توجد طلبات</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB: Delivery Zones -->
+<div class="admin-tab" id="tab-delivery">
+<div class="tab-header">
+<h2><i class="fas fa-truck"></i> مناطق التوصيل</h2>
+<button class="btn btn-primary" id="addDeliveryZoneBtn"><i class="fas fa-plus"></i> إضافة منطقة</button>
+</div>
+<div class="delivery-summary" id="deliverySummary"></div>
+<div class="card">
+<div class="card-body">
+<div class="table-responsive">
+<table class="admin-table">
+<thead>
+<tr>
+<th>المدينة (عربي)</th><th>المدينة (إنكليزي)</th>
+<th>سعر التوصيل</th><th>المدة</th><th>الحالة</th><th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="deliveryZonesBody">
+<tr><td class="text-center" colspan="6">لا توجد مناطق</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB: Settings -->
+<div class="admin-tab" id="tab-settings">
+<div class="tab-header"><h2><i class="fas fa-cog"></i> الإعدادات</h2></div>
+<div class="tab-header">
+<h2><i class="fas fa-house"></i> واجهة المتجر</h2>
+<button class="btn btn-primary" id="saveHomeSettingsBtn"><i class="fas fa-save"></i> حفظ محتوى الواجهة</button>
+</div><div class="card">
+<div class="card-header"><h3><i class="fas fa-pen-nib"></i> نصوص الهيرو</h3></div>
+<div class="card-body">
+<div class="form-group">
+<label>العبارة الصغيرة (عربي)</label>
+<input id="homeHeroKickerAr" placeholder="واجهة متجر واضحة، عروض بارزة، وتسوق أسهل" type="text"/>
+</div>
+<div class="form-group">
+<label>العبارة الصغيرة (إنكليزي)</label>
+<input id="homeHeroKickerEn" placeholder="Clear store, bold offers, easier shopping" type="text"/>
+</div>
+<div class="form-group">
+<label>عنوان الهيرو الرئيسي (عربي)</label>
+<input id="homeHeroTitleAr" placeholder="اكتشف أحدث الأجهزة الإلكترونية" type="text"/>
+</div>
+<div class="form-group">
+<label>عنوان الهيرو الرئيسي (إنكليزي)</label>
+<input id="homeHeroTitleEn" placeholder="Discover the latest electronics" type="text"/>
+</div>
+<div class="form-group">
+<label>السطر المميز (عربي)</label>
+<input id="homeHeroAccentAr" placeholder="هواتف وإكسسوارات بأسعار لا تُقاوم" type="text"/>
+</div>
+<div class="form-group">
+<label>السطر المميز (إنكليزي)</label>
+<input id="homeHeroAccentEn" placeholder="Phones and accessories at irresistible prices" type="text"/>
+</div>
+<div class="form-group">
+<label>وصف الهيرو (عربي)</label>
+<textarea id="homeHeroSubtitleAr" placeholder="متجر مرتب بعناية ليوصل الزائر إلى المنتج المناسب بسرعة، مع مساحات واضحة للعروض والمنتجات المميزة." rows="3"></textarea>
+</div>
+<div class="form-group">
+<label>وصف الهيرو (إنكليزي)</label>
+<textarea id="homeHeroSubtitleEn" placeholder="A carefully organized store that guides visitors to the right product fast, with clear spaces for offers and featured items." rows="3"></textarea>
+</div>
+<div class="form-group">
+<label>زر الهيرو الأول (عربي)</label>
+<input id="homeHeroBtn1Ar" placeholder="ابدأ التسوق" type="text"/>
+</div>
+<div class="form-group">
+<label>زر الهيرو الأول (إنكليزي)</label>
+<input id="homeHeroBtn1En" placeholder="Start shopping" type="text"/>
+</div>
+<div class="form-group">
+<label>زر الهيرو الثاني (عربي)</label>
+<input id="homeHeroBtn2Ar" placeholder="شاهد المميزة" type="text"/>
+</div>
+<div class="form-group">
+<label>زر الهيرو الثاني (إنكليزي)</label>
+<input id="homeHeroBtn2En" placeholder="See featured" type="text"/>
+</div>
+</div>
+</div><div class="settings-grid">
+<div class="card">
+<div class="card-header"><h3><i class="fas fa-fire"></i> العروض</h3></div>
+<div class="card-body">
+<div class="form-group">
+<label>عنوان القسم (عربي)</label>
+<input id="homePromosTitleAr" placeholder="منطقة العروض" type="text"/>
+</div>
+<div class="form-group">
+<label>عنوان القسم (إنكليزي)</label>
+<input id="homePromosTitleEn" placeholder="Offers zone" type="text"/>
+</div>
+<div class="form-group">
+<label>وصف القسم (عربي)</label>
+<textarea id="homePromosSubtitleAr" placeholder="أماكن جاهزة لعرض التخفيضات والمنتجات الأكثر جذبًا." rows="3"></textarea>
+</div>
+<div class="form-group">
+<label>وصف القسم (إنكليزي)</label>
+<textarea id="homePromosSubtitleEn" placeholder="Ready-made spaces for promotions and high-converting products." rows="3"></textarea>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header"><h3><i class="fas fa-layer-group"></i> الفئات</h3></div>
+<div class="card-body">
+<div class="form-group">
+<label>عنوان القسم (عربي)</label>
+<input id="homeCategoriesTitleAr" placeholder="تصفح حسب الفئة" type="text"/>
+</div>
+<div class="form-group">
+<label>عنوان القسم (إنكليزي)</label>
+<input id="homeCategoriesTitleEn" placeholder="Browse by category" type="text"/>
+</div>
+<div class="form-group">
+<label>وصف القسم (عربي)</label>
+<textarea id="homeCategoriesSubtitleAr" placeholder="بطاقات خفيفة وسريعة لتسهيل الوصول إلى الأقسام." rows="3"></textarea>
+</div>
+<div class="form-group">
+<label>وصف القسم (إنكليزي)</label>
+<textarea id="homeCategoriesSubtitleEn" placeholder="Lightweight, quick cards for easy access to sections." rows="3"></textarea>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header"><h3><i class="fas fa-star"></i> المنتجات المميزة</h3></div>
+<div class="card-body">
+<div class="form-group">
+<label>عنوان القسم (عربي)</label>
+<input id="homeFeaturedTitleAr" placeholder="منتجات مميزة" type="text"/>
+</div>
+<div class="form-group">
+<label>عنوان القسم (إنكليزي)</label>
+<input id="homeFeaturedTitleEn" placeholder="Featured products" type="text"/>
+</div>
+<div class="form-group">
+<label>وصف القسم (عربي)</label>
+<textarea id="homeFeaturedSubtitleAr" placeholder="منتجات مختارة بعناية لتكون أول ما يراه الزائر." rows="3"></textarea>
+</div>
+<div class="form-group">
+<label>وصف القسم (إنكليزي)</label>
+<textarea id="homeFeaturedSubtitleEn" placeholder="Carefully selected products shown first to visitors." rows="3"></textarea>
+</div>
+</div>
+</div>
+</div><div class="settings-grid">
+<div class="card">
+<div class="card-header"><h3><i class="fas fa-store"></i> معلومات المتجر</h3></div>
+<div class="card-body">
+<div class="form-group">
+<label>اسم المتجر (عربي)</label>
+<input id="storeNameAr" type="text" value="تك ستور"/>
+</div>
+<div class="form-group">
+<label>اسم المتجر (إنكليزي)</label>
+<input id="storeNameEn" type="text" value="TechStore"/>
+</div>
+<div class="form-group">
+<label><i class="fab fa-whatsapp"></i> رقم الواتساب</label>
+<input id="whatsappNumber" placeholder="+964XXXXXXXXXX" type="text"/>
+</div>
+<div class="form-group">
+<label>العملة</label>
+<input id="currency" type="text" value="$"/>
+</div>
+<button class="btn btn-primary" id="saveSettingsBtn"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+</div>
+</div>
+<div class="card">
+<div class="card-header"><h3><i class="fas fa-truck"></i> إعدادات التوصيل</h3></div>
+<div class="card-body">
+<div class="form-group">
+<label class="toggle-label">
+<input checked="" id="enableDelivery" type="checkbox"/>
+<span class="toggle-switch"></span>
+                  تفعيل التوصيل
+                </label>
+</div>
+<div class="form-group">
+<label>الحد الأدنى للتوصيل المجاني ($)</label>
+<input id="freeDeliveryMin" min="0" type="number" value="0"/>
+<small class="form-hint">اتركه 0 لتعطيل التوصيل المجاني</small>
+</div>
+<button class="btn btn-primary" id="saveDeliverySettingsBtn"><i class="fas fa-save"></i> حفظ</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- ========== MODALS ========== -->
+<!-- Product Modal -->
+<div class="modal-overlay" id="productModal">
+<div class="modal">
+<div class="modal-header">
+<h3 id="productModalTitle"><i class="fas fa-box"></i> إضافة منتج</h3>
+<button class="modal-close" data-close="productModal"><i class="fas fa-times"></i></button>
+</div>
+<div class="modal-body">
+<form id="productForm">
+<input id="productId" type="hidden"/>
+<input id="prodCurrentImage" type="hidden"/>
+<div class="form-group">
+<label>اسم المنتج (عربي) <span class="required">*</span></label>
+<input id="prodNameAr" placeholder="مثال: آيفون 15 برو" required="" type="text"/>
+<small class="form-hint">✨ يُترجم تلقائياً للإنكليزية</small>
+</div>
+<div class="form-group">
+<label>اسم المنتج (إنكليزي)</label>
+<input id="prodNameEn" placeholder="Auto-translated..." type="text"/>
+</div>
+<div class="form-group">
+<label>الوصف (عربي)</label>
+<textarea id="prodDescAr" placeholder="وصف المنتج..." rows="3"></textarea>
+</div>
+<div class="form-group">
+<label>الوصف (إنكليزي)</label>
+<textarea id="prodDescEn" placeholder="Auto-translated..." rows="3"></textarea>
+</div>
+<div class="form-group">
+<label>الفئة <span class="required">*</span></label>
+<select id="prodCategory" required="">
+<option value="">اختر الفئة</option>
+</select>
+</div>
+<div class="form-group">
+<label>السعر ($) <span class="required">*</span></label>
+<input id="prodPrice" min="0" required="" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label>السعر القديم ($)</label>
+<input id="prodOldPrice" min="0" placeholder="اختياري - للخصم" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label>المخزون <span class="required">*</span></label>
+<input id="prodStock" min="0" required="" type="number" value="1"/>
+</div>
+<div class="form-group">
+<label>صورة المنتج <span class="required">*</span></label>
+<div class="file-upload-area" id="fileUploadArea">
+<input accept="image/*" class="file-input" id="prodImageFile" type="file"/>
+<div class="upload-placeholder" id="uploadPlaceholder">
+<i class="fas fa-cloud-upload-alt"></i>
+<p>اسحب الصورة هنا أو اضغط للاختيار</p>
+<small>PNG, JPG, WEBP - حد أقصى 5MB</small>
+</div>
+<div class="upload-preview" id="uploadPreview" style="display:none;">
+<img alt="" id="previewImg" src=""/>
+<button class="remove-image-btn" id="removeImageBtn" type="button">
+<i class="fas fa-times"></i>
+</button>
+</div>
+</div>
+<div class="upload-progress" id="uploadProgress" style="display:none;">
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<span id="uploadStatus">جارٍ الرفع...</span>
+</div>
+</div>
+<div class="form-group">
+<label>أو رابط صورة خارجي</label>
+<input id="prodImageUrl" placeholder="https://example.com/image.jpg" type="url"/>
+</div>
+<div class="form-group">
+<label class="toggle-label">
+<input id="prodFeatured" type="checkbox"/>
+<span class="toggle-switch"></span>
+    منتج مميز (يظهر في الرئيسية)
+  </label>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-outline" data-close="productModal">إلغاء</button>
+<button class="btn btn-primary" id="saveProductBtn">
+<i class="fas fa-save"></i> <span>حفظ المنتج</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Promotion Modal -->
+<div class="modal-overlay" id="promotionModal">
+<div class="modal">
+<div class="modal-header">
+<h3 id="promotionModalTitle"><i class="fas fa-fire"></i> إضافة عرض</h3>
+<button class="modal-close" data-close="promotionModal"><i class="fas fa-times"></i></button>
+</div>
+<div class="modal-body">
+<form id="promotionForm">
+<input id="promotionId" type="hidden"/>
+<div class="form-group">
+<label>عنوان العرض (عربي) <span class="required">*</span></label>
+<input id="promoTitleAr" placeholder="مثال: خصم كبير على الهواتف" required="" type="text"/>
+<small class="form-hint">✨ يُترجم تلقائياً للإنكليزية</small>
+</div>
+<div class="form-group">
+<label>عنوان العرض (إنكليزي)</label>
+<input id="promoTitleEn" placeholder="Auto-translated..." type="text"/>
+</div>
+<div class="form-group">
+<label>الوسم/الشارة (عربي)</label>
+<input id="promoBadgeAr" placeholder="أفضل عرض" type="text"/>
+</div>
+<div class="form-group">
+<label>الوسم/الشارة (إنكليزي)</label>
+<input id="promoBadgeEn" placeholder="Auto-translated..." type="text"/>
+</div>
+<div class="form-group">
+<label>الوصف المختصر (عربي)</label>
+<textarea id="promoDescAr" placeholder="وصف قصير وواضح للعرض..." rows="3"></textarea>
+</div>
+<div class="form-group">
+<label>الوصف المختصر (إنكليزي)</label>
+<textarea id="promoDescEn" placeholder="Auto-translated..." rows="3"></textarea>
+</div>
+<div class="form-group">
+<label>نص الزر (عربي)</label>
+<input id="promoButtonAr" placeholder="تسوق الآن" type="text"/>
+</div>
+<div class="form-group">
+<label>نص الزر (إنكليزي)</label>
+<input id="promoButtonEn" placeholder="Auto-translated..." type="text"/>
+</div>
+<div class="form-group">
+<label>رابط الانتقال</label>
+<input id="promoLink" placeholder="/products.html" type="url"/>
+<small class="form-hint">يمكنك وضع رابط منتج، فئة، أو صفحة العروض</small>
+</div>
+<div class="form-group">
+<label>ترتيب الظهور</label>
+<input id="promoOrder" step="1" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label>صورة العرض</label>
+<input id="promoImageUrl" placeholder="https://example.com/promo-banner.jpg" type="url"/>
+<small class="form-hint">اختياري، ويعطي العرض شكلًا بصريًا أقوى داخل الواجهة</small>
+</div>
+<div class="form-group">
+<label class="toggle-label">
+<input checked="" id="promoActive" type="checkbox"/>
+<span class="toggle-switch"></span>
+    عرض نشط ويظهر في الصفحة الرئيسية
+  </label>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-outline" data-close="promotionModal">إلغاء</button>
+<button class="btn btn-primary" id="savePromotionBtn"><i class="fas fa-save"></i> حفظ العرض</button>
+</div>
+</div>
+</div>
+<!-- Category Modal -->
+<div class="modal-overlay" id="categoryModal">
+<div class="modal modal-sm">
+<div class="modal-header">
+<h3 id="categoryModalTitle"><i class="fas fa-tags"></i> إضافة فئة</h3>
+<button class="modal-close" data-close="categoryModal"><i class="fas fa-times"></i></button>
+</div>
+<div class="modal-body">
+<form id="categoryForm">
+<input id="categoryId" type="hidden"/>
+<div class="form-group">
+<label>اسم الفئة (عربي) <span class="required">*</span></label>
+<input id="catNameAr" placeholder="مثال: هواتف" required="" type="text"/>
+<small class="form-hint">✨ يُترجم تلقائياً للإنكليزية</small>
+</div>
+<div class="form-group">
+<label>اسم الفئة (إنكليزي)</label>
+<input id="catNameEn" placeholder="Auto-translated..." type="text"/>
+</div>
+<div class="form-group">
+<label>الأيقونة (Font Awesome)</label>
+<input id="catIcon" placeholder="fas fa-mobile-alt" type="text"/>
+<small class="form-hint">تصفح الأيقونات: fontawesome.com/icons</small>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-outline" data-close="categoryModal">إلغاء</button>
+<button class="btn btn-primary" id="saveCategoryBtn"><i class="fas fa-save"></i> حفظ</button>
+</div>
+</div>
+</div>
+<!-- Delivery Zone Modal -->
+<div class="modal-overlay" id="deliveryModal">
+<div class="modal modal-sm">
+<div class="modal-header">
+<h3 id="deliveryModalTitle"><i class="fas fa-truck"></i> إضافة منطقة توصيل</h3>
+<button class="modal-close" data-close="deliveryModal"><i class="fas fa-times"></i></button>
+</div>
+<div class="modal-body">
+<form id="deliveryForm">
+<input id="deliveryZoneId" type="hidden"/>
+<div class="form-group">
+<label>المدينة/المنطقة (عربي) <span class="required">*</span></label>
+<input id="zoneNameAr" placeholder="مثال: بغداد" required="" type="text"/>
+<small class="form-hint">✨ يُترجم تلقائياً</small>
+</div>
+<div class="form-group">
+<label>المدينة/المنطقة (إنكليزي)</label>
+<input id="zoneNameEn" placeholder="Auto-translated..." type="text"/>
+</div>
+<div class="form-group">
+<label>سعر التوصيل ($) <span class="required">*</span></label>
+<input id="zonePrice" min="0" required="" step="0.5" type="number" value="5"/>
+</div>
+<div class="form-group">
+<label>مدة التوصيل المتوقعة</label>
+<input id="zoneDuration" placeholder="مثال: 1-3 أيام" type="text"/>
+</div>
+<div class="form-group">
+<label class="toggle-label">
+<input checked="" id="zoneActive" type="checkbox"/>
+<span class="toggle-switch"></span>
+              منطقة نشطة
+            </label>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-outline" data-close="deliveryModal">إلغاء</button>
+<button class="btn btn-primary" id="saveDeliveryZoneBtn"><i class="fas fa-save"></i> حفظ</button>
+</div>
+</div>
+</div>
+<!-- Order Detail Modal -->
+<div class="modal-overlay" id="orderDetailModal">
+<div class="modal">
+<div class="modal-header">
+<h3><i class="fas fa-file-invoice"></i> تفاصيل الطلب</h3>
+<button class="modal-close" data-close="orderDetailModal"><i class="fas fa-times"></i></button>
+</div>
+<div class="modal-body" id="orderDetailBody"></div>
+</div>
+</div>
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/admin.js" type="module"></script>
+</body>
+</html>
